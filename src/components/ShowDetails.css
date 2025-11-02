@@ -1,0 +1,59 @@
+.navbar_event_conference .nav_links a {
+  color: #e6fbff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Panel transitions */
+.panel {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: 
+    opacity 0.5s ease,
+    max-height 0.5s ease,
+    transform 0.5s ease,
+    padding 0.5s ease;
+  padding: 0 2rem;
+}
+
+.panel.active {
+  opacity: 1;
+  max-height: 2000px;
+  transform: translateY(0);
+  padding: 2rem;
+}
+
+/* Button transitions */
+.next-button,
+.back-button {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.2s ease;
+  animation: buttonFadeIn 0.5s ease forwards;
+}
+
+@keyframes buttonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navigation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}

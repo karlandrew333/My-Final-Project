@@ -1,0 +1,29 @@
+.event-list-container {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.event-list-container.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.first_page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(3,19,28,0.95), rgba(6,34,44,0.9));
+}
+
+.main_event {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.aboutus_main {
+  width: 100%;
+}

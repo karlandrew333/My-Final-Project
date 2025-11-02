@@ -1,0 +1,59 @@
+/* Styles for TotalCost component */
+.pricing-app {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.display_box {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.35);
+  color: #e9f9ff;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.display_box .header h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--brand-foreground, #e6fbff);
+  font-size: 1.1rem;
+}
+
+.price {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0.5rem 0 1rem 0;
+  color: var(--brand-accent, #00f2fe);
+}
+
+.table_item_data {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  color: #dffaff;
+}
+
+.table_item_data th,
+.table_item_data td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px dashed rgba(255,255,255,0.04);
+}
+
+.table_item_data thead th {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.display_box .render_items {
+  margin-top: 1rem;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .display_box { padding: 1rem; }
+  .price { font-size: 1.6rem; }
+}

@@ -1,0 +1,308 @@
+/* RoomSelection navbar styles: sticky centered logo, nav links at right */
+.navbar_event_conference {
+	position: sticky; /* sticky so it stays at top but participates in flow */
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 72px;
+	display: flex;
+	align-items: center;
+	justify-content: center; /* center contents horizontally */
+	background: rgba(12, 22, 29, 0.55); /* slightly translucent dark */
+	backdrop-filter: blur(6px);
+	z-index: 9999;
+	padding: 0 1rem;
+}
+
+.navbar_event_conference .company_logo {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 1.35rem;
+	font-weight: 800;
+	color: #e6fbff;
+	text-align: center;
+	letter-spacing: 0.6px;
+	transform: translateY(-6px);
+	opacity: 0;
+	animation: logoIn 0.6s ease forwards 0.15s;
+}
+
+@keyframes logoIn {
+	from { opacity: 0; transform: translateY(-16px) scale(0.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Move nav links to the right so logo stays visually centered */
+.navbar_event_conference .left_navbar {
+	position: absolute;
+	right: 1rem; /* move to right side */
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.navbar_event_conference .nav_links {
+	display: flex;
+	gap: 1rem;
+}
+
+.navbar_event_conference .nav_links a {
+  color: #e6fbff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+/* Panel transitions */
+.panel {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: 
+    opacity 0.5s ease,
+    max-height 0.5s ease,
+    transform 0.5s ease,
+    padding 0.5s ease;
+  padding: 0 2rem;
+}
+
+.panel.active {
+  opacity: 1;
+  max-height: 2000px;
+  transform: translateY(0);
+  padding: 2rem;
+}
+
+/* Button transitions */
+.next-button,
+.back-button {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.2s ease;
+  animation: buttonFadeIn 0.5s ease forwards;
+}
+
+@keyframes buttonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navigation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.navbar_event_conference .nav_links a {
+  text-decoration: none;
+	border-radius: 6px;
+}
+
+
+.navbar_event_conference .nav_links a:hover {
+	background: rgba(255,255,255,0.04);
+}
+
+.navbar_event_conference .details_button {
+	margin-left: 0.5rem;
+	padding: 0.45rem 0.9rem;
+	border-radius: 8px;
+	border: none;
+	background: rgba(255,255,255,0.08);
+	color: #e6fbff;
+	cursor: pointer;
+}
+
+/* Add top padding to main content so header doesn't overlap */
+.main_container {
+	padding-top: 90px; /* slightly larger than navbar height */
+}
+
+/* Venue / AV / Meals cards and layout */
+.venue_container {
+	background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+	border-radius: 12px;
+	padding: 1.25rem;
+	box-shadow: 0 10px 30px rgba(3,10,18,0.35);
+	border: 1px solid rgba(255,255,255,0.04);
+	color: #eafaff;
+}
+
+/* Make each panel feel like its own page */
+.panel {
+	margin: 2rem auto;
+	padding: 2rem 1rem;
+	max-width: 1200px;
+	background: linear-gradient(180deg, rgba(3,19,28,0.35), rgba(6,34,44,0.25));
+	border-radius: 14px;
+	border: 1px solid rgba(255,255,255,0.03);
+	box-shadow: 0 12px 40px rgba(2,8,20,0.6);
+}
+
+.panel .container_main {
+	padding: 0.25rem;
+}
+
+.panel h1 {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 2rem;
+	color: var(--brand-foreground, #e6fbff);
+	margin-bottom: 1rem;
+}
+
+.panel.active {
+	transform: translateY(0);
+	opacity: 1;
+}
+
+/* Panel transition effects */
+.panel {
+	opacity: 0;
+	transform: translateY(12px);
+	max-height: 0; /* hide non-active panels */
+	overflow: hidden;
+	transition: opacity 360ms ease, transform 360ms ease, max-height 420ms ease;
+	pointer-events: none;
+}
+
+.panel.active {
+	opacity: 1;
+	transform: translateY(0);
+	max-height: 2400px; /* large enough to expand */
+	pointer-events: auto;
+}
+
+/* Stagger children animation when panel becomes active */
+.venue_selection > *,
+.addons_selection > *,
+.meal_selection > * {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.panel.active .venue_selection > *,
+.panel.active .addons_selection > *,
+.panel.active .meal_selection > * {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Add small stagger using nth-child up to 12 items (graceful if fewer) */
+.panel.active .venue_selection > *:nth-child(1) { transition-delay: 0.04s; }
+.panel.active .venue_selection > *:nth-child(2) { transition-delay: 0.08s; }
+.panel.active .venue_selection > *:nth-child(3) { transition-delay: 0.12s; }
+.panel.active .venue_selection > *:nth-child(4) { transition-delay: 0.16s; }
+.panel.active .venue_selection > *:nth-child(5) { transition-delay: 0.20s; }
+.panel.active .venue_selection > *:nth-child(6) { transition-delay: 0.24s; }
+.panel.active .venue_selection > *:nth-child(7) { transition-delay: 0.28s; }
+.panel.active .venue_selection > *:nth-child(8) { transition-delay: 0.32s; }
+.panel.active .venue_selection > *:nth-child(9) { transition-delay: 0.36s; }
+.panel.active .venue_selection > *:nth-child(10) { transition-delay: 0.40s; }
+.panel.active .venue_selection > *:nth-child(11) { transition-delay: 0.44s; }
+.panel.active .venue_selection > *:nth-child(12) { transition-delay: 0.48s; }
+
+
+.venue_selection,
+.addons_selection,
+.meal_selection {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.venue_main,
+.av_data,
+.meal_item {
+	background: rgba(255,255,255,0.02);
+	border-radius: 10px;
+	padding: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.venue_main .img img,
+.av_data .img img,
+.meal_image img {
+	width: 100%;
+	height: 140px;
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.item_cost,
+.meal_cost {
+	font-weight: 700;
+	color: var(--brand-accent, #00f2fe);
+}
+
+.button_container,
+.addons_btn {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.btn {
+	border: none;
+	padding: 0.4rem 0.6rem;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.btn-warning { background: rgba(255,193,7,0.12); color: #ffe6a3; }
+.btn-success { background: rgba(40,167,69,0.12); color: #d6ffea; }
+
+.selected_count,
+.quantity-value {
+	min-width: 26px;
+	text-align: center;
+}
+
+.total_cost {
+	margin-top: 1rem;
+	font-weight: 700;
+	color: var(--brand-foreground, #e6fbff);
+	text-align: right;
+}
+
+@media (max-width: 980px) {
+	.venue_selection,
+	.addons_selection,
+	.meal_selection { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+	.venue_selection,
+	.addons_selection,
+	.meal_selection { grid-template-columns: 1fr; }
+	.venue_main .img img { height: 180px; }
+}
+
+@media (max-width: 768px) {
+	.navbar_event_conference { height: 64px; }
+	.navbar_event_conference .company_logo { font-size: 1.05rem; }
+	.main_container { padding-top: 80px; }
+	.navbar_event_conference .left_navbar { right: 0.5rem; }
+}
+
+@media (max-width: 480px) {
+	.navbar_event_conference .nav_links { display: none; }
+	.navbar_event_conference .details_button { display: none; }
+}
+

@@ -1,0 +1,32 @@
+/* Global styles and font imports */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+:root {
+  --brand-foreground: #e6fbff;
+  --brand-accent: #00f2fe;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Use the landing page teal/dark ocean gradient for consistent vibes */
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-attachment: fixed;
+  color: #e6fbff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  margin: 0;
+}
+
+/* utility to ensure main content is not hidden under sticky header */
+.with-sticky-header {
+  padding-top: 90px;
+}
