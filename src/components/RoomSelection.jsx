@@ -1,6 +1,6 @@
 import "./RoomSelection.css";
 import TotalCost from "./TotalCost.jsx";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { incrementQuantity, decrementQuantity } from "./Venue";
 import { incrementAvQuantity, decrementAvQuantity } from "./Equipment.js";
@@ -26,6 +26,31 @@ const Conference = () => {
     console.log("handleToggleItems called");
     setShowItems(!showItems);
   };
+
+  const modalRef = useRef(null);
+
+  // When the summary modal opens, prevent background scrolling and move focus into the modal.
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    if (showItems) {
+      document.body.style.overflow = "hidden";
+      // add a class so CSS can hide background header/nav while modal open
+      document.body.classList.add('modal-open');
+      // focus the modal for keyboard users
+      setTimeout(() => {
+        if (modalRef.current) modalRef.current.focus();
+      }, 0);
+      // clear any text selection that might highlight background elements
+      if (window.getSelection) {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount) sel.removeAllRanges();
+      }
+    }
+    return () => {
+      document.body.style.overflow = prevOverflow || "auto";
+      document.body.classList.remove('modal-open');
+    };
+  }, [showItems]);
 
   const handleAddToCart = (index) => {
     if (
@@ -360,12 +385,28 @@ const Conference = () => {
             {/* empty spacer to keep layout if needed */}
           </div>
         ) : (
-          <div className="total_amount_detail">
-            <TotalCost
-              totalCosts={totalCosts}
-              handleClick={handleToggleItems}
-              ItemsDisplay={() => <ItemsDisplay items={items} />}
-            />
+          /* Render a full-screen summary modal when showItems is true */
+          <div className="summary-modal-overlay" role="dialog" aria-modal="true">
+            <div className="summary-modal" ref={modalRef} tabIndex={-1}>
+              <header className="summary-header">
+                <h1>Conference Event Summary</h1>
+                <p className="summary-sub">Your selected items and total cost breakdown</p>
+              </header>
+
+              <div className="summary-body">
+                <TotalCost
+                  totalCosts={totalCosts}
+                  handleClick={handleToggleItems}
+                  ItemsDisplay={() => <ItemsDisplay items={items} />}
+                />
+              </div>
+
+              <div className="summary-footer">
+                <button className="back-to-selection" onClick={handleToggleItems}>
+                  ← Back to Selection
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>

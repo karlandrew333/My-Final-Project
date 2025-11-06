@@ -99,6 +99,112 @@
   }
 }
 
+/* Summary modal overlay (shown when user clicks Show Details) */
+.summary-modal-overlay {
+	position: fixed;
+	inset: 0; /* top:0; left:0; right:0; bottom:0 */
+	/* stronger, near-opaque backdrop so content underneath is hidden */
+	background: rgba(4,12,16,0.95);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1200;
+	padding: 40px;
+	/* slight blur of the background for depth */
+	backdrop-filter: blur(6px);
+}
+
+.summary-modal {
+	width: 100%;
+	max-width: 1100px;
+	height: calc(100vh - 80px);
+	/* fully opaque dark surface to avoid transparency */
+	background: #071921;
+	border-radius: 12px;
+	box-shadow: 0 20px 80px rgba(2,6,23,0.9);
+	padding: 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	overflow: hidden;
+	border: 1px solid rgba(255,255,255,0.06);
+}
+
+.summary-header {
+	padding: 8px 12px;
+}
+.summary-header h1 {
+	margin: 0;
+	font-size: 34px;
+	color: #a9f0ff;
+		background: linear-gradient(90deg,#6ee7f6,#c084fc);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	font-weight: 800;
+}
+.summary-sub {
+	margin: 6px 0 0 0;
+	color: rgba(220,240,255,0.8);
+	font-size: 14px;
+}
+
+.summary-body {
+	flex: 1 1 auto;
+	overflow: auto;
+	padding: 12px;
+}
+
+/* Pin header and footer so the body scrolls independently */
+.summary-header {
+	position: sticky;
+	top: 0;
+	background: #071921; /* match modal background so pinned area looks seamless */
+	z-index: 12;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+.summary-footer {
+	position: sticky;
+	bottom: 0;
+	background: #071921;
+	z-index: 12;
+}
+.summary-body { padding-bottom: 18px; padding-top: 8px; }
+
+.summary-footer {
+	display: flex;
+	justify-content: flex-start;
+	padding: 12px;
+}
+
+.back-to-selection {
+	background: transparent;
+	border: 2px solid rgba(0,200,210,0.15);
+	color: #9feaf3;
+	padding: 12px 18px;
+	border-radius: 10px;
+	cursor: pointer;
+	font-weight: 700;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.back-to-selection:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+/* Make the modal adaptive on small screens */
+@media (max-width: 900px) {
+	.summary-modal { max-width: 96%; height: calc(100vh - 48px); padding: 18px; }
+	.summary-header h1 { font-size: 28px; }
+}
+
+/* Hide main navbar and any distracting headers while modal is open */
+.modal-open .navbar_event_conference,
+.modal-open .company_logo,
+.modal-open .left_navbar {
+	display: none !important;
+}
 .navigation-buttons {
   display: flex;
   gap: 1rem;
